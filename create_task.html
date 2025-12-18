@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Task</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+<h2>Create Task</h2>
+
+<input id="task" placeholder="Task">
+<input id="deadline" placeholder="Deadline">
+<button onclick="createTask()">Save</button>
+
+<script>
+function getCookie(name) {
+    let value = "; " + document.cookie;
+    let parts = value.split("; " + name + "=");
+    if (parts.length === 2) return parts.pop().split(";").shift();
+}
+
+function createTask() {
+    const data = {
+        userid: getCookie("id"),
+        task: document.getElementById("task").value,
+        deadline: document.getElementById("deadline").value
+    };
+
+    axios.post("http://127.0.0.1:8000/Tasks/", data)
+        .then(() => {
+            window.location.href = "main.html";
+        });
+}
+</script>
+
+</body>
+</html>
